@@ -31,3 +31,15 @@ Kunci landscape: di android/app/src/main/AndroidManifest.xml tambahkan android:s
 
 ## Kode cheat (Pengaturan)
 170846 = +1.000.000 koin, 888888 = buka semua level.
+
+## Build APK otomatis (GitHub Actions)
+1. Buat file `.github/workflows/build-apk.yml` di repo (isi dari file `build-apk.yml`).
+2. Tab Actions > "Build APK" > Run workflow. Tunggu sekitar 5-10 menit.
+3. Unduh `KIRANA-STICKMAN.apk` dari halaman Releases (bisa langsung dari HP) lalu install.
+APK ini versi debug (bisa diinstall langsung; untuk Play Store perlu APK bertanda tangan).
+
+## Sinkron data ke GitHub
+1. Buat repo PRIVATE khusus data, mis. `kirana-save`.
+2. GitHub > Settings > Developer settings > Fine-grained tokens: akses hanya ke repo itu, izin Contents: Read and write.
+3. Di game: Pengaturan > isi `user/kirana-save` dan token > Simpan. Tombol Kirim/Muat untuk sinkron; data juga otomatis terkirim setelah tiap pertarungan.
+Token disimpan hanya di perangkat Anda. Fitur ini jalan di GitHub Pages dan APK (tidak di pratinjau Claude).
