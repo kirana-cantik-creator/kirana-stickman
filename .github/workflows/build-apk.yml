@@ -1,0 +1,45 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'manifest.json', 'sw.js', 'assets/**']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Siapkan proyek Capacitor
+        run: |
+          mkdir www
+          cp -r index.html manifest.json sw.js assets www/
+          npm init -y > /dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Kirana Stickman" com.kirana.stickman --web-dir=www
+          npx cap add android
+          npx cap sync android
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Ganti nama APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk KIRANA-STICKMAN.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KIRANA-STICKMAN-apk
+          path: KIRANA-STICKMAN.apk
+      - name: Buat Release (unduh langsung dari HP)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: APK build ${{ github.run_number }}
+          files: KIRANA-STICKMAN.apk
